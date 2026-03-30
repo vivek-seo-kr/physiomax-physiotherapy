@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysioMax Physiotherapy | Expert Care in Dharamshala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        'primary-dark': '#0284c7',
+                        secondary: '#f0f9ff',
+                        accent: '#0d9488',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .selection\:bg-primary::selection {
+            background-color: #0ea5e9;
+            color: white;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 200px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-slate-700 font-sans selection:bg-primary selection:text-white">
+
+    <!-- Top Bar -->
+    <div class="hidden lg:block bg-primary py-2 text-white text-xs font-medium">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +91 97368 25390</span>
+                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> McLeod Ganj, Dharamshala</span>
+            </div>
+            <div class="flex gap-4">
+                <i data-lucide="instagram" class="w-3.5 h-3.5 cursor-pointer hover:opacity-80"></i>
+                <i data-lucide="facebook" class="w-3.5 h-3.5 cursor-pointer hover:opacity-80"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky top-0 w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md py-5">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold text-slate-900 leading-none">PhysioMax</span>
+                    <span class="text-[10px] uppercase tracking-widest text-primary font-bold">Physiotherapy</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Services</a>
+                <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">About</a>
+                <a href="#gallery" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Gallery</a>
+                <a href="#reviews" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Reviews</a>
+                <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">FAQ</a>
+                <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Contact</a>
+                <a href="tel:09736825390" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary-dark transition-all shadow-lg shadow-primary/20">Book Now</a>
+            </div>
+
+            <button class="md:hidden text-slate-900" onclick="toggleMenu()">
+                <i id="menu-icon" data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu bg-white border-t md:hidden">
+            <div class="p-6 flex flex-col gap-4">
+                <a href="#services" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">Services</a>
+                <a href="#about" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">About</a>
+                <a href="#gallery" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">Gallery</a>
+                <a href="#reviews" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">Reviews</a>
+                <a href="#faq" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">FAQ</a>
+                <a href="#contact" onclick="toggleMenu()" class="text-left text-lg font-semibold text-slate-700">Contact</a>
+                <a href="tel:09736825390" class="bg-primary text-white py-4 rounded-xl text-center font-bold">Call Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-secondary overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                    Welcome to PhysioMax
+                </span>
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                    Expert Care for a <span class="text-primary">Pain-Free</span> Life.
+                </h1>
+                <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-lg">
+                    Gold Medalist physiotherapy services in Dharamshala. We provide personalized rehabilitation at our clinic and in the comfort of your home.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-primary-dark transition-all shadow-xl shadow-primary/20 flex items-center gap-2">
+                        Make Appointment <i data-lucide="arrow-right" class="w-4.5 h-4.5"></i>
+                    </a>
+                    <a href="#services" class="bg-white text-slate-900 px-8 py-4 rounded-full font-bold border border-slate-200 hover:bg-slate-50 transition-all">
+                        Our Services
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/100?u=1" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/100?u=2" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/100?u=3" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/100?u=4" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                    </div>
+                    <div class="text-sm">
+                        <div class="flex text-yellow-400 mb-0.5">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        </div>
+                        <p class="font-bold text-slate-900">500+ Happy Patients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
+                    <img 
+                        src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepCXI9ecBLs8Am11hqjEhfEKLogToGMxZ5L5FEzkqJcJ0oPDsW-kpmeynxZGxDNEvH90hxgBf19-2T0hsvQT_8W-j6Cerj9dZ72Mo9N99qRItzF1j_uPkOG9DlqmhkcR0-TJQb4ng=s1360-w1360-h1020-rw" 
+                        alt="Physiotherapy" 
+                        class="w-full aspect-square object-cover"
+                        referrerpolicy="no-referrer"
+                    >
+                </div>
+                <div class="absolute -bottom-6 -left-6 z-20 bg-teal-600 text-white p-6 rounded-2xl shadow-xl">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        <span class="font-bold">Certified Care</span>
+                    </div>
+                    <p class="text-xs opacity-90">Gold Medalist Physiotherapist</p>
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl -z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-secondary border border-primary/5 hover:border-primary/20 transition-all group">
+                <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-primary mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                    <i data-lucide="user-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl mb-3 font-bold">Expert Doctors</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Led by Gold Medalist Dr. Surbhi Vohra with years of clinical experience.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-secondary border border-primary/5 hover:border-primary/20 transition-all group">
+                <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-primary mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                    <i data-lucide="zap" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl mb-3 font-bold">Modern Equipment</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Using the latest technology and evidence-based techniques for recovery.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-secondary border border-primary/5 hover:border-primary/20 transition-all group">
+                <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-primary mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                    <i data-lucide="home" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl mb-3 font-bold">Home Visits</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Professional physiotherapy delivered to your doorstep across Dharamshala.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-primary font-bold text-sm uppercase tracking-widest mb-4 block">Our Specialities</span>
+                <h2 class="text-4xl font-extrabold mb-6">Comprehensive Physiotherapy Services</h2>
+                <p class="text-slate-600">We offer a wide range of treatments tailored to your specific needs, ensuring a holistic approach to your health.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl mb-4 font-bold">Home Physiotherapy</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Professional care at your doorstep. We bring specialized equipment to provide clinic-level treatment in your comfort.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-primary">Location Based</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="hospital" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl mb-4 font-bold">Rehabilitation Centre</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Advanced clinical rehabilitation using modern machines and manual therapy techniques for faster recovery.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-primary">From ₹500/session</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl mb-4 font-bold">Clinical Internships</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Hands-on training for physiotherapy students and graduates in advanced rehabilitation protocols.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-primary">Enquire Now</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl mb-4 font-bold">Pain Management</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Specialized moist heat therapy and deep tissue techniques to relieve chronic pain and muscle tension.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-primary">Package Available</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img 
+                    src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepYvjeVCj4pcQniSUui9ul2Nnbe6Udw2QWIl7PSZw3EHYUBNlNN6HC8Twl2fQrQGMmDlpvoBrqAabQy2VaCFHnwv_YVLAehQ0yO4bZCxESfCpiAiu4uERd7Cg_jM_uVJC1dskDcQRDHsCc=s1360-w1360-h1020-rw" 
+                    class="rounded-3xl shadow-2xl" 
+                    alt="Dr. Surbhi Vohra" 
+                    referrerpolicy="no-referrer" 
+                >
+                <div class="absolute -bottom-8 -right-8 bg-white p-8 rounded-2xl shadow-2xl border border-slate-100 hidden md:block">
+                    <div class="text-4xl font-extrabold text-primary mb-1">10+</div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Years of Experience</div>
+                </div>
+            </div>
+            <div>
+                <span class="text-primary font-bold text-sm uppercase tracking-widest mb-4 block">About the Founder</span>
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-8">Dr. Surbhi Vohra (PT)</h2>
+                <div class="space-y-6 text-slate-600 leading-relaxed">
+                    <p>
+                        Dr. Surbhi Vohra is a distinguished Gold Medalist physiotherapist with a passion for holistic recovery. Her journey includes a prestigious internship at Kasturba Medical College, Manipal University, followed by a successful tenure as a Former Physiotherapist at Fortis Hospital.
+                    </p>
+                    <p>
+                        At PhysioMax, she combines clinical expertise with a personalized approach. We specialize in home physiotherapy treatment across Dharamshala, ensuring you enjoy professional care without the need to travel.
+                    </p>
+                    <ul class="grid sm:grid-cols-2 gap-4 pt-4">
+                        <li class="flex items-center gap-3 text-sm font-bold text-slate-800">
+                            <i data-lucide="check-circle-2" class="w-4.5 h-4.5 text-teal-600"></i> Gold Medalist
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-slate-800">
+                            <i data-lucide="check-circle-2" class="w-4.5 h-4.5 text-teal-600"></i> Ex-Fortis Hospital
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-slate-800">
+                            <i data-lucide="check-circle-2" class="w-4.5 h-4.5 text-teal-600"></i> Manipal Alumna
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-slate-800">
+                            <i data-lucide="check-circle-2" class="w-4.5 h-4.5 text-teal-600"></i> Home Visit Expert
+                        </li>
+                    </ul>
+                </div>
+                <a href="#contact" class="inline-block mt-10 bg-primary text-white px-10 py-4 rounded-full font-bold hover:bg-primary-dark transition-all">
+                    Contact Dr. Surbhi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold mb-4">Our Clinic & Care</h2>
+                <p class="text-slate-600">A glimpse into our professional environment and patient care sessions.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqXOeGkmCtyOcO663MjTwnf_AbZI6WS0XpT_q67Ewuc53ry5RjlHWyJaiNnSA3ihwQqE39UEXc7i651EZzqdSvcoyvdfLUwzyy5hLStsdvMIqY-c_aWtJtycW3r4xVURuV2cMqy=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerjyKWuBGouwmFpZRWWo-fxWy2oG6A39Iry-OniT9umIk3knFDd9nHtl1sai78yC3ajN5Kf75_e50N_-77iV7tN5EJZqNqwe3fmX7sIW_gCXrU1Toc0Ref4AERICkd41tordqnuvw=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerMm73W2dNZ64V3joeVCExGK25o4PVG5cpVyIFS4_y7L-QZrPxiBY7cS5P9z3XVj6Lbs1aV65UQV0nLywdLSoc6lktmrwLcJnqlW46S6KW_tjHf2vOogc_FpMuZ9wTcKH356VLLIhzUqEg=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoZvZKpge_2E7JV03Puj_IuMtBr9OgWY5CQk3IC1FBfNpqgNQwuQAv8OyRPMtz6Wbs03v-iloLTGnsdXyhDaTnxCx2mFBJg639D-YvOmcSblAolg6yW-1aWgoShUE-fnM3O6e4gt6Y8QzNi=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepXOQ0_KB0lZ72u9TBavLbVj0MkQqNdoigmLf38w3nMSZU6LokLWjnGkXeSRB0fu3vOD0-aioj6TDNYJNaPDh6do0hx_qaAo4juYILkQDGBuVM8wdKMOEH5F8FxwaKbHzKg647ee8ySlM36=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoc27E8ZVGcZdDiZB-crCXLr0EZF6PTNcMecHOSvfdzpj9tvXGd_l__xDkAXSurS99ji2e5UWLttbH0Hnm6hRiCaS-YIAyI6SuSnwoLRSWgNFObGuWbvNbpNQmWQZQH19yUOP0snt4J8kqY=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerEIHuS5OxqCEbWb0xNdQGgpHeNzmovNb9NRgQgQsCkWGhy0VOdj2orxRmNPfNXC8nYwD93VT5YervD1BuSQMWn4j7NaLvPBtxU5Fg_XQlpXHBVQ5v3WiW5d6lQjpnNdQZpXHTB=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipOkEsSnnsoS_NV48bABYXTy__ZEwugwpdM--Hok=s1360-w1360-h1020-rw" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery" referrerpolicy="no-referrer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-4">What Our Patients Say</h2>
+                    <p class="text-slate-600">Real stories of recovery and wellness from our community.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-secondary px-6 py-3 rounded-2xl">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <span class="font-bold text-slate-900">5.0 Rating</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative">
+                    <i data-lucide="message-square" class="absolute top-8 right-8 text-primary/10 w-10 h-10"></i>
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-8 leading-relaxed">"Everything changed! Within just 2 months, the improvement was incredible. She’s professional, caring, and really understands her patients’ needs."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">D</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Dechen wangmo</h5>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-400">Verified Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative">
+                    <i data-lucide="message-square" class="absolute top-8 right-8 text-primary/10 w-10 h-10"></i>
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-8 leading-relaxed">"Effective treatment and helpful guidance. Highly recommended for anyone seeking quality physiotherapy."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">T</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Ten Yanki</h5>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-400">Verified Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative">
+                    <i data-lucide="message-square" class="absolute top-8 right-8 text-primary/10 w-10 h-10"></i>
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-8 leading-relaxed">"I went to Dr. Surbhi with a scapula problem. The way she assisted and explained everything was excellent. Highly professional."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">G</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Guripedia Loaded</h5>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-400">Verified Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold text-sm uppercase tracking-widest mb-4 block">Common Questions</span>
+                <h2 class="text-4xl font-extrabold mb-4">Frequently Asked Questions</h2>
+                <p class="text-slate-600">Everything you need to know about our physiotherapy services.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full px-8 py-6 flex items-center justify-between text-left group">
+                        <span class="font-bold text-slate-900 tracking-wide group-hover:text-primary transition-colors">Do you provide home visits in Dharamshala?</span>
+                        <div class="faq-icon w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform duration-300">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-8 pb-8 text-slate-600 leading-relaxed text-sm">
+                            Yes, we provide home physiotherapy across Dharamshala, including Gamru and McLeod Ganj.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full px-8 py-6 flex items-center justify-between text-left group">
+                        <span class="font-bold text-slate-900 tracking-wide group-hover:text-primary transition-colors">What happens in the first session?</span>
+                        <div class="faq-icon w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform duration-300">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-8 pb-8 text-slate-600 leading-relaxed text-sm">
+                            We perform a full assessment, review your history, and create a personalized recovery plan.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full px-8 py-6 flex items-center justify-between text-left group">
+                        <span class="font-bold text-slate-900 tracking-wide group-hover:text-primary transition-colors">Do I need a doctor's referral?</span>
+                        <div class="faq-icon w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform duration-300">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-8 pb-8 text-slate-600 leading-relaxed text-sm">
+                            No referral is needed. You can book an assessment directly with us.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full px-8 py-6 flex items-center justify-between text-left group">
+                        <span class="font-bold text-slate-900 tracking-wide group-hover:text-primary transition-colors">Do you offer physiotherapy internships?</span>
+                        <div class="faq-icon w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform duration-300">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-8 pb-8 text-slate-600 leading-relaxed text-sm">
+                            Yes, we offer hands-on clinical internships for physiotherapy students and graduates to learn advanced rehabilitation protocols and clinical management.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 relative z-10">
+            <div>
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-8">Get in Touch</h2>
+                <p class="text-slate-400 mb-12 text-lg">Have questions or ready to book a session? We're here to help you on your journey to recovery.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Call Us</p>
+                            <a href="tel:09736825390" class="text-xl font-bold hover:text-primary transition-colors">+91 97368 25390</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Location</p>
+                            <p class="text-lg font-bold">McLeod Ganj, Dharamshala, HP 176219</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Working Hours</p>
+                            <p class="text-lg font-bold">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl text-slate-900 shadow-2xl flex flex-col items-center text-center">
+                <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-8">
+                    <i data-lucide="map-pin" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-3xl font-extrabold mb-4">Visit Our Clinic</h3>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    We are located in the heart of McLeod Ganj. Click below to get precise directions via Google Maps.
+                </p>
+                <div class="w-full aspect-video rounded-2xl overflow-hidden mb-8 bg-slate-100 relative group shadow-inner">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.474662584145!2d76.321857!3d32.235657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391b510000000001%3A0x0!2zMzLCMTQnMDguNCJOIDc2wrAxOScxOC43IkU!5e0!3m2!1sen!2sin!4v1711830000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border: 0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="PhysioMax Location"
+                        class="grayscale hover:grayscale-0 transition-all duration-700"
+                    ></iframe>
+                </div>
+                <a 
+                    href="https://www.google.com/maps/dir/?api=1&destination=McLeod+Ganj+Dharamshala+HP+176219" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-sm uppercase tracking-widest hover:bg-primary-dark transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-3"
+                >
+                    <i data-lucide="navigation" class="w-4.5 h-4.5"></i> Get Directions
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 translate-x-1/2"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-950 text-center border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <i data-lucide="heart-pulse" class="text-primary w-6 h-6"></i>
+                <span class="text-xl font-extrabold text-white">PhysioMax</span>
+            </div>
+            <p class="text-slate-500 text-sm max-w-md mx-auto mb-8">
+                Providing world-class physiotherapy and rehabilitation services in the heart of Dharamshala.
+            </p>
+            <div class="flex justify-center gap-6 mb-8">
+                <i data-lucide="instagram" class="text-slate-500 hover:text-white cursor-pointer transition-colors"></i>
+                <i data-lucide="facebook" class="text-slate-500 hover:text-white cursor-pointer transition-colors"></i>
+            </div>
+            <p class="text-slate-600 text-xs uppercase tracking-widest">
+                © <span id="year"></span> PhysioMax Physiotherapy. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md', 'py-3');
+                navbar.classList.remove('py-5');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-3');
+                navbar.classList.add('py-5');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('open');
+            
+            if (menu.classList.contains('open')) {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // FAQ accordion
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all other items
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Simple Fade-in animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                el.style.transitionDelay = `${i * 0.1}s`;
+                
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
